@@ -1,4 +1,16 @@
 import {test,expect} from '@playwright/test';
+test('desktop scenes dissolve with scroll and restore normal flow for reduced motion',async({page})=>{
+  await page.setViewportSize({width:1440,height:900});await page.goto('/');
+  const scene=page.locator('.scene').first();
+  await expect(scene).toHaveAttribute('data-scene','');
+  await page.evaluate(()=>scrollTo({top:innerHeight*.9,behavior:'instant'}));
+  await expect(scene.locator('.hero')).toHaveCSS('opacity','0');
+  await expect(scene.locator('#playstyle')).toHaveCSS('opacity','1');
+  await expect(scene.locator('#playstyle')).not.toHaveAttribute('inert');
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await expect(page.locator('[data-scene]')).toHaveCount(0);
+  await expect(scene.locator('.hero')).toHaveCSS('opacity','1');
+});
 test('section fades reveal once and honor reduced motion',async({page})=>{
   await page.goto('/');
   const portrait=page.locator('.portrait');

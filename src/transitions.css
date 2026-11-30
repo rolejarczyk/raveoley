@@ -51,3 +51,48 @@
 @media (prefers-reduced-motion: reduce) {
   [data-reveal] { opacity: 1; translate: none; transition: none; }
 }
+
+/* Obros-style pinned scenes: a brief dark breath between each composition. */
+.scene { position: relative; }
+@media (prefers-reduced-motion: no-preference) and (min-width: 901px) {
+  .scene[data-scene] { height: 190svh; }
+  [data-scene] > .scene-stage {
+    position: sticky; top: 0; height: 100svh;
+    display: grid; isolation: isolate;
+  }
+  [data-scene] > .scene-stage > section {
+    grid-area: 1 / 1; align-self: center; width: 100%;
+    min-height: 0;
+    will-change: opacity;
+  }
+  [data-scene] > .scene-stage > section:first-child {
+    opacity: clamp(0, calc(1 - var(--progress, 0) * 2.2), 1);
+  }
+  [data-scene] > .scene-stage > section:last-child {
+    opacity: clamp(0, calc((var(--progress, 0) - .48) * 2.2), 1);
+  }
+  [data-scene] .hero { height: 100svh; }
+  [data-scene] .hero-art {
+    transform: scale(calc(1 + var(--progress, 0) * .035));
+  }
+  [data-scene] .hero-content {
+    opacity: clamp(0, calc(1 - var(--progress, 0) * 3), 1);
+  }
+  [data-scene] section:focus-within { opacity: 1 !important; }
+  [data-scene] .section { padding-block: 55px; }
+}
+.playstyle { padding-block: 110px; }
+.capabilities p { font-size: 16px; }
+.about-copy > p:not(.eyebrow) { font-size: 18px; max-width: 300px; }
+.about-copy h2 { font-size: clamp(58px, 6vw, 88px); }
+.feature { border: 0; border-radius: 8px; }
+.final-cta { min-height: 650px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.final-cta .button { margin-top: 34px; }
+.orbit { opacity: .35; filter: blur(1px); }
+@media(max-width:900px) {
+  .scene-stage > section { position: relative; }
+  .playstyle { padding-block: 85px; }
+  .final-cta { min-height: 500px; }
+}
+
+@media(min-width:901px) and (max-height:850px) { [data-scene] .hero-content { padding-top:125px; padding-bottom:75px; } [data-scene] h1 { font-size:clamp(76px,7.2vw,105px); } }
