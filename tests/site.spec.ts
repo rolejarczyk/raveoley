@@ -1,4 +1,17 @@
 import {test,expect} from '@playwright/test';
+test('section fades reveal once and honor reduced motion',async({page})=>{
+  await page.goto('/');
+  const portrait=page.locator('.portrait');
+  await expect(portrait).toHaveAttribute('data-reveal','pending');
+  await portrait.scrollIntoViewIfNeeded();
+  await expect(portrait).toHaveAttribute('data-reveal','visible');
+  await expect(portrait).toHaveCSS('opacity','1');
+  await page.evaluate(()=>window.scrollTo(0,0));
+  await expect(portrait).toHaveAttribute('data-reveal','visible');
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await expect(page.locator('[data-reveal]')).toHaveCount(0);
+  await expect(portrait).toHaveCSS('opacity','1');
+});
 test('live landing page loads its artwork and sends clip actions to Medal',async({page})=>{
   const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
   await page.goto('/');
