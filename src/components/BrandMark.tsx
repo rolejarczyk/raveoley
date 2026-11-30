@@ -73,7 +73,7 @@ export function RaveoleyLockup({ className = '' }: { className?: string }) {
     <span className={`lockup ${className}`}>
       <RaveoleyMark variant="color" size={20} className="lockup-mark" />
       <span className="lockup-text">
-        RAVEOLEY<span className="lockup-tag">852</span>
+        RAVEOLEY<span className="lockup-tag">®</span>
       </span>
     </span>
   );

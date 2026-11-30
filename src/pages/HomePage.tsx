@@ -59,7 +59,7 @@ export function HomePage({ onNavigate, hash }: HomePageProps) {
                 <source srcSet="/images/hero.avif" type="image/avif" />
                 <img
                   src="/images/hero.webp"
-                  alt="Raveoley in his yellow 852 Heavy rig wielding a flamethrower against a roaring wall of fire"
+                  alt="Raveoley in his yellow Heavy rig wielding a flamethrower against a roaring wall of fire"
                   className="hero-art"
                   width={1600}
                   height={900}
@@ -74,7 +74,7 @@ export function HomePage({ onNavigate, hash }: HomePageProps) {
               <div className="hero-copy-inner">
                 <p className="eyebrow">
                   <span className="eyebrow-dot" aria-hidden="true" />
-                  THE FINALS // HEAVY 852
+                  THE FINALS // HEAVY MAIN
                 </p>
                 <h1>
                   Some play

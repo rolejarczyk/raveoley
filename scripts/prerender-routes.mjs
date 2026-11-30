@@ -16,7 +16,7 @@ const pages = [
     route: 'about',
     title: 'The Legend — Raveoley',
     description:
-      'Meet Raveoley: the silver mullet, gold visor, yellow 852 suit, and Heavy flamethrower philosophy in THE FINALS.',
+      'Meet Raveoley: the silver mullet, gold visor, yellow suit, and Heavy flamethrower philosophy in THE FINALS.',
     canonical: 'https://raveoley.com/about',
   },
   {

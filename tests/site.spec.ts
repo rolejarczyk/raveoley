@@ -52,6 +52,8 @@ test('pinned scroll choreography sequences hero, carousel, centered launch revea
   expect(boxAtHold).not.toBeNull();
   expect(Math.abs(boxAtReveal!.y - boxAtHold!.y)).toBeLessThanOrEqual(2);
   await expect(page.locator('.pillar-card--3')).toHaveCSS('opacity', '1');
+  await expect(page.locator('.spark-canvas')).toHaveCSS('display', 'block');
+  await expect(page.locator('.spark-canvas')).toHaveAttribute('data-sparks', 'active');
 
   // Direct anchor or scroll to end reveals Squad Up form cleanly
   await page.evaluate((y) => window.scrollTo(0, y), Math.round(launchGeom.top + launchGeom.travel));
@@ -64,7 +66,7 @@ test('pinned scroll choreography sequences hero, carousel, centered launch revea
   await expect(page.getByText('Enter your player handle or tag.')).toBeVisible();
 
   await page.getByLabel('Player handle').fill('FlankBurner');
-  await page.getByLabel('Discord or Embark ID').fill('flank#8520');
+  await page.getByLabel('Discord or Embark ID').fill('flank#1234');
   await page.getByLabel('Lobby plan or note').fill('Running Heavy cashout stacks tonight at 8pm EST.');
   await page.getByRole('button', { name: 'Build squad brief' }).click();
   await expect(page.getByText('Locked in, FlankBurner.')).toBeVisible();
@@ -82,6 +84,8 @@ test('reduced motion and insufficient viewport height return to static normal fl
   await expect(page.locator('html')).toHaveAttribute('data-motion', 'static');
   await expect(page.locator('#highlights')).toHaveCSS('opacity', '1');
   await expect(page.locator('#squad-up')).toHaveCSS('opacity', '1');
+  await expect(page.locator('.spark-canvas')).toHaveCSS('display', 'none');
+  await expect(page.locator('.spark-canvas')).toHaveAttribute('data-sparks', 'reduced');
 
   // Also test short viewport fallback with normal motion preference
   await page.emulateMedia({ reducedMotion: 'no-preference' });

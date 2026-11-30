@@ -185,7 +185,7 @@ export function SquadUpForm({ inactive = false, compact = false }: SquadUpFormPr
                   id={`${formId}-contact`}
                   name="contactId"
                   type="text"
-                  placeholder="e.g. player#8520"
+                  placeholder="e.g. player#1234"
                   value={values.contactId}
                   onChange={(e) => {
                     setValues({ ...values, contactId: e.target.value });

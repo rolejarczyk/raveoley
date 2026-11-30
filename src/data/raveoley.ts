@@ -1,7 +1,6 @@
 export const site = {
   name: 'Raveoley',
   wordmark: 'RAVEOLEY',
-  tag: '852',
   domain: 'https://raveoley.com',
   clipsUrl: 'https://medal.tv/u/raveoley',
   title: 'Raveoley — Heavy Flamethrower Main in THE FINALS',
@@ -39,7 +38,7 @@ export const routesMeta: Record<RoutePath, RouteMeta> = {
     path: '/about',
     title: 'The Legend — Raveoley',
     description:
-      'Meet Raveoley: the silver mullet, gold visor, yellow 852 suit, and Heavy flamethrower philosophy in THE FINALS.',
+      'Meet Raveoley: the silver mullet, gold visor, yellow suit, and Heavy flamethrower philosophy in THE FINALS.',
     canonical: 'https://raveoley.com/about',
   },
   '/contact': {
@@ -98,19 +97,19 @@ export const highlights: HighlightItem[] = [
       'No panic flicks required when the room is lit edge to edge. Raveoley uses positioning, cover, and sustained burn to turn chaotic third-parties into clean squad wipes.',
     tactics: ['Room-clear tempo', 'Corner pre-fire', 'Multi-target burn'],
     imageBase: 'hero',
-    alt: 'Character art of Raveoley in his yellow 852 tactical suit aiming his flamethrower against a wall of fire',
+    alt: 'Character art of Raveoley in his yellow tactical suit aiming his flamethrower against a wall of fire',
   },
   {
-    id: 'the-852-heavy',
+    id: 'signature-rig',
     index: '04',
     tag: 'SIGNATURE RIG',
-    title: 'Yellow 852. Zero chill.',
+    title: 'Yellow suit. Zero chill.',
     summary: 'Silver mullet, gold visor, and a Heavy kit built exclusively for heat.',
     detail:
       'Unmistakable silhouette in every lobby. If you spot the headband and yellow jumpsuit rounding the corner with a pressurized tank, the cashout already belongs to Raveoley.',
     tactics: ['Iconic Heavy identity', 'Pressurized loadout', 'Medal-ready finishes'],
     imageBase: 'portrait',
-    alt: 'Portrait character art of Raveoley wearing his yellow headband, gold visor, silver mullet, and 852 suit',
+    alt: 'Portrait character art of Raveoley wearing his yellow headband, gold visor, silver mullet, and tactical suit',
   },
 ];
 
@@ -131,7 +130,7 @@ export const playstylePillars: PlaystylePillar[] = [
   {
     index: '02',
     label: 'PRESENCE',
-    title: 'Heavy 852 armor.',
+    title: 'Heavy armor.',
     copy: 'Yellow suit, gold visor, silver mullet—anchored on the objective until the buzzer.',
   },
   {

@@ -22,7 +22,7 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
               <RaveoleyLockup />
             </a>
             <p className="footer-tagline">
-              Heavy 852. Flamethrower main in THE FINALS. Every cashout contested under pressure.
+              Heavy main. Flamethrower specialist in THE FINALS. Every cashout contested under pressure.
             </p>
           </div>
 

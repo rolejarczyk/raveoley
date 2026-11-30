@@ -17,7 +17,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               <source srcSet="/images/portrait.avif" type="image/avif" />
               <img
                 src="/images/portrait.webp"
-                alt="Portrait of Raveoley with his silver mullet, amber visor, and yellow 852 tactical rig surrounded by flames"
+                alt="Portrait of Raveoley with his silver mullet, amber visor, and yellow tactical rig surrounded by flames"
                 width={1080}
                 height={1350}
                 decoding="async"
@@ -26,7 +26,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             <div className="work-card-scrim" aria-hidden="true" />
             <span className="portrait-caption">
               <RaveoleyMark variant="color" size={14} />
-              <span>THE MULLET // THE VISOR // HEAVY 852</span>
+              <span>THE MULLET // THE VISOR // THE FLAMETHROWER</span>
             </span>
           </div>
         </div>
@@ -44,7 +44,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             Raveoley is a dedicated Heavy flamethrower player in THE FINALS—known for stepping straight into contested cashout vaults when every other build backs away.
           </p>
           <p className="about-body">
-            While other squads play passive rooftop angles, the 852 rig is built for maximum close-range disruption: sealing stairs, burning through smoke, and holding the box until the timer runs dry.
+            While other squads play passive rooftop angles, the Heavy flamethrower rig is built for maximum close-range disruption: sealing stairs, burning through smoke, and holding the box until the timer runs dry.
           </p>
 
           <div className="mascot-card">
@@ -62,7 +62,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             <div>
               <span className="footer-col-title">SIGNATURE MASCOT</span>
               <p>
-                The yellow Raveoley flame-stick—carried from community stickers straight into the 852 arena rig.
+                The yellow Raveoley flame-stick—carried from community stickers straight into the arena rig.
               </p>
             </div>
           </div>
