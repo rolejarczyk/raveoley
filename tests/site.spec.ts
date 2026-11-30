@@ -1,32 +1,127 @@
-import {test,expect} from '@playwright/test';
-test('native timelines settle content without hiding it and reduced motion stays static',async({page})=>{
-  await page.setViewportSize({width:1440,height:900});await page.goto('/');
-  const card=page.locator('.capabilities article').first();
-  await expect(card).toHaveCSS('animation-timeline','view()');
-  expect(Number(await card.evaluate(e=>getComputedStyle(e).opacity))).toBeGreaterThanOrEqual(.82);
-  await card.scrollIntoViewIfNeeded();
-  await expect(card).toHaveCSS('opacity','1');
-  await expect(page.locator('.hero-scrim')).toHaveCSS('pointer-events','none');
-  await expect(page.locator('.portrait > img')).not.toHaveCSS('mask-image','none');
-  await page.emulateMedia({reducedMotion:'reduce'});
-  expect(await page.evaluate(()=>document.getAnimations().filter(a=>a.playState==='running').length)).toBe(0);
-  await expect(card).toHaveCSS('opacity','1');
-  await expect(card).toHaveCSS('translate','none');
-  await expect(page.locator('.hero-content')).toHaveCSS('animation-name','none');
-});
-test('live landing page loads its artwork and sends clip actions to Medal',async({page})=>{
-  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
+import { expect, test } from '@playwright/test';
+
+test('pinned scroll choreography sequences hero, carousel, centered launch reveal and intake form', async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on('pageerror', (err) => errors.push(err.message));
+
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
-  await expect(page.getByRole('heading',{level:1})).toContainText('He mains it.');
-  for(const image of await page.locator('main img').all()) {await image.scrollIntoViewIfNeeded();await expect.poll(()=>image.evaluate((img:HTMLImageElement)=>img.complete&&img.naturalWidth>0)).toBeTruthy();}
-  const links=page.locator('a[href="https://medal.tv/u/raveoley"]');expect(await links.count()).toBeGreaterThan(5);
-  await page.getByRole('button',{name:'EFFECTS ON'}).click();await expect(page.locator('.embers')).toHaveCount(0);
+
+  await expect(page.locator('html')).toHaveAttribute('data-motion', 'enhanced');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('He mains it.');
+
+  const heroCopy = page.locator('.hero-copy-layer');
+  const workLayer = page.locator('#highlights');
+  await expect(heroCopy).toHaveCSS('opacity', '1');
+  await expect(workLayer).toHaveCSS('opacity', '0');
+  await expect(workLayer).toHaveAttribute('aria-hidden', 'true');
+
+  // Scroll through hero -> highlights transition
+  const heroWrap = page.locator('.stage-wrap--hero');
+  const heroTravel = await heroWrap.evaluate((el) => el.offsetHeight - window.innerHeight);
+  await page.evaluate((y) => window.scrollTo(0, y), Math.round(heroTravel * 0.96));
+
+  await expect(workLayer).toHaveCSS('opacity', '1');
+  await expect(page.locator('#hero')).toHaveAttribute('aria-hidden', 'true');
+
+  // Carousel navigation works without a visible scrollbar
+  const carousel = page.locator('.work-carousel');
+  const beforeScroll = await carousel.evaluate((el) => el.scrollLeft);
+  await page.getByRole('button', { name: 'Next highlight' }).click();
+  await expect
+    .poll(() => carousel.evaluate((el) => el.scrollLeft))
+    .toBeGreaterThan(beforeScroll);
+
+  // Launch -> Squad Up stage: headline remains vertically stationary across reveal & hold
+  const launchWrap = page.locator('.stage-wrap--launch');
+  const launchGeom = await launchWrap.evaluate((el) => ({
+    top: el.offsetTop,
+    travel: el.offsetHeight - window.innerHeight,
+  }));
+
+  const launchHeadline = page.locator('.launch-headline-slot');
+  await page.evaluate((y) => window.scrollTo(0, y), Math.round(launchGeom.top + launchGeom.travel * 0.25));
+  await expect(launchHeadline).toHaveCSS('opacity', '1');
+  const boxAtReveal = await launchHeadline.boundingBox();
+
+  await page.evaluate((y) => window.scrollTo(0, y), Math.round(launchGeom.top + launchGeom.travel * 0.6));
+  const boxAtHold = await launchHeadline.boundingBox();
+  expect(boxAtReveal).not.toBeNull();
+  expect(boxAtHold).not.toBeNull();
+  expect(Math.abs(boxAtReveal!.y - boxAtHold!.y)).toBeLessThanOrEqual(2);
+  await expect(page.locator('.pillar-card--3')).toHaveCSS('opacity', '1');
+
+  // Direct anchor or scroll to end reveals Squad Up form cleanly
+  await page.evaluate((y) => window.scrollTo(0, y), Math.round(launchGeom.top + launchGeom.travel));
+  const intakeLayer = page.locator('#squad-up');
+  await expect(intakeLayer).toHaveCSS('opacity', '1');
+  await expect(page.locator('#playstyle')).toHaveAttribute('aria-hidden', 'true');
+
+  // Form validation & submission flow
+  await page.getByRole('button', { name: 'Build squad brief' }).click();
+  await expect(page.getByText('Enter your player handle or tag.')).toBeVisible();
+
+  await page.getByLabel('Player handle').fill('FlankBurner');
+  await page.getByLabel('Discord or Embark ID').fill('flank#8520');
+  await page.getByLabel('Lobby plan or note').fill('Running Heavy cashout stacks tonight at 8pm EST.');
+  await page.getByRole('button', { name: 'Build squad brief' }).click();
+  await expect(page.getByText('Locked in, FlankBurner.')).toBeVisible();
+
   expect(errors).toEqual([]);
 });
-test('mobile navigation works without horizontal overflow',async({page})=>{
-  await page.setViewportSize({width:390,height:844});await page.goto('/');
-  await page.getByRole('button',{name:'Toggle navigation'}).click();
-  await page.getByRole('navigation').getByRole('link',{name:'The heat'}).click();
-  await expect(page).toHaveURL(/#clips$/);await expect(page.getByRole('button',{name:'Toggle navigation'})).toHaveAttribute('aria-expanded','false');
-  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+
+test('reduced motion and insufficient viewport height return to static normal flow', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+
+  await expect(page.locator('html')).toHaveAttribute('data-motion', 'static');
+  await expect(page.locator('#highlights')).toHaveCSS('opacity', '1');
+  await expect(page.locator('#squad-up')).toHaveCSS('opacity', '1');
+
+  // Also test short viewport fallback with normal motion preference
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.setViewportSize({ width: 1280, height: 580 });
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-motion', 'static');
+});
+
+test('interior pages, artwork and narrow mobile viewports work without overflow', async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on('pageerror', (err) => errors.push(err.message));
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+
+  for (const img of await page.locator('main img').all()) {
+    await img.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0))
+      .toBeTruthy();
+  }
+
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBeTruthy();
+
+  await page.getByRole('button', { name: 'Toggle navigation' }).click();
+  await page.locator('#mobile-nav-drawer').getByRole('link', { name: 'Clips' }).click();
+  await expect(page).toHaveURL(/\/clips$/);
+  await expect(page).toHaveTitle(/Clips & Highlights/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBeTruthy();
+
+  await page.goto('/about');
+  await expect(page).toHaveTitle(/The Legend/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBeTruthy();
+
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/contact');
+  await expect(page).toHaveTitle(/Squad Up/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBeTruthy();
+
+  expect(errors).toEqual([]);
 });
