@@ -1,28 +1,18 @@
 import {test,expect} from '@playwright/test';
-test('desktop scenes dissolve with scroll and restore normal flow for reduced motion',async({page})=>{
+test('native timelines settle content without hiding it and reduced motion stays static',async({page})=>{
   await page.setViewportSize({width:1440,height:900});await page.goto('/');
-  const scene=page.locator('.scene').first();
-  await expect(scene).toHaveAttribute('data-scene','');
-  await page.evaluate(()=>scrollTo({top:innerHeight*.9,behavior:'instant'}));
-  await expect(scene.locator('.hero')).toHaveCSS('opacity','0');
-  await expect(scene.locator('#playstyle')).toHaveCSS('opacity','1');
-  await expect(scene.locator('#playstyle')).not.toHaveAttribute('inert');
+  const card=page.locator('.capabilities article').first();
+  await expect(card).toHaveCSS('animation-timeline','view()');
+  expect(Number(await card.evaluate(e=>getComputedStyle(e).opacity))).toBeGreaterThanOrEqual(.82);
+  await card.scrollIntoViewIfNeeded();
+  await expect(card).toHaveCSS('opacity','1');
+  await expect(page.locator('.hero-scrim')).toHaveCSS('pointer-events','none');
+  await expect(page.locator('.portrait > img')).not.toHaveCSS('mask-image','none');
   await page.emulateMedia({reducedMotion:'reduce'});
-  await expect(page.locator('[data-scene]')).toHaveCount(0);
-  await expect(scene.locator('.hero')).toHaveCSS('opacity','1');
-});
-test('section fades reveal once and honor reduced motion',async({page})=>{
-  await page.goto('/');
-  const portrait=page.locator('.portrait');
-  await expect(portrait).toHaveAttribute('data-reveal','pending');
-  await portrait.scrollIntoViewIfNeeded();
-  await expect(portrait).toHaveAttribute('data-reveal','visible');
-  await expect(portrait).toHaveCSS('opacity','1');
-  await page.evaluate(()=>window.scrollTo(0,0));
-  await expect(portrait).toHaveAttribute('data-reveal','visible');
-  await page.emulateMedia({reducedMotion:'reduce'});
-  await expect(page.locator('[data-reveal]')).toHaveCount(0);
-  await expect(portrait).toHaveCSS('opacity','1');
+  expect(await page.evaluate(()=>document.getAnimations().filter(a=>a.playState==='running').length)).toBe(0);
+  await expect(card).toHaveCSS('opacity','1');
+  await expect(card).toHaveCSS('translate','none');
+  await expect(page.locator('.hero-content')).toHaveCSS('animation-name','none');
 });
 test('live landing page loads its artwork and sends clip actions to Medal',async({page})=>{
   const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));

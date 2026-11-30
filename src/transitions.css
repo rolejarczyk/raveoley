@@ -1,98 +1,91 @@
-/* Shared canvas lets each section's firelight dissolve into the next. */
+/* Optical falloff uses the same canvas at every image boundary. */
 :root {
-  --section-fade-depth: clamp(70px, 10vw, 150px);
-  --reveal-duration: 850ms;
-  --reveal-ease: cubic-bezier(.2, .65, .3, 1);
+  --background: var(--canvas);
+  --optical-edge: linear-gradient(180deg, transparent 0%, #00000022 5%, #0000008c 14%, #000000df 25%, #000 32%, #000 76%, #000000d9 84%, #00000073 92%, #00000019 97%, transparent 100%);
+  --optical-ease: cubic-bezier(.22, 1, .36, 1);
 }
-.hero-art {
-  mask-image: linear-gradient(to bottom, #000 65%, transparent 100%);
+.hero-scrim {
+  z-index: 1; pointer-events: none;
+  background:
+    linear-gradient(90deg, var(--background) 0%, color-mix(in srgb, var(--background) 95%, transparent) 28%, color-mix(in srgb, var(--background) 77%, transparent) 44%, color-mix(in srgb, var(--background) 40%, transparent) 60%, color-mix(in srgb, var(--background) 12%, transparent) 78%, transparent 100%),
+    linear-gradient(0deg, var(--background) 0%, color-mix(in srgb, var(--background) 88%, transparent) 7%, color-mix(in srgb, var(--background) 66%, transparent) 14%, color-mix(in srgb, var(--background) 25%, transparent) 25%, transparent 40%),
+    linear-gradient(180deg, var(--background) 0%, color-mix(in srgb, var(--background) 65%, transparent) 14%, color-mix(in srgb, var(--background) 20%, transparent) 22%, transparent 32%);
 }
-.ticker {
-  border-color: transparent;
-  background: linear-gradient(to bottom, var(--canvas), #1c100a 50%, var(--canvas));
-}
-.playstyle, .clips, .about {
-  position: relative;
-  isolation: isolate;
-}
-.playstyle::before, .clips::before, .about::before {
-  content: '';
-  position: absolute;
-  inset: calc(-1 * var(--section-fade-depth)) 0;
-  z-index: -1;
+.feature-overlay {
   pointer-events: none;
-  background: radial-gradient(ellipse at 90% 45%, #ff5b1709, transparent 65%);
+  background:
+    linear-gradient(0deg, var(--background) 0%, color-mix(in srgb, var(--background) 92%, transparent) 8%, color-mix(in srgb, var(--background) 72%, transparent) 19%, color-mix(in srgb, var(--background) 35%, transparent) 33%, color-mix(in srgb, var(--background) 10%, transparent) 48%, transparent 65%),
+    linear-gradient(180deg, color-mix(in srgb, var(--background) 70%, transparent) 0%, color-mix(in srgb, var(--background) 35%, transparent) 12%, color-mix(in srgb, var(--background) 10%, transparent) 25%, transparent 40%);
 }
-.clips::before {
-  background: radial-gradient(ellipse at 15% 65%, #ff5b170c, transparent 65%);
+.hero-art, .portrait > img, .feature > img {
+  -webkit-mask-image: var(--optical-edge);
+  mask-image: var(--optical-edge);
 }
-.about::before {
-  background: radial-gradient(ellipse at 35% 65%, #ff5b170b, transparent 65%);
+.feature { border: 0; border-radius: 8px; }
+.playstyle, .clips, .about { position: relative; isolation: isolate; }
+.playstyle::before, .clips::before, .about::before {
+  content: ''; position: absolute; inset: -100px 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse at 65% 50%, #ff5b170b 0%, #ff5b1707 24%, #ff5b1702 48%, transparent 70%);
 }
-.portrait > img {
-  mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
-}
-.final-cta {
-  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 85%, transparent);
-}
-/* Reveal once; returning up the page never hides already-read content. */
-[data-reveal] {
-  transition: opacity var(--reveal-duration) var(--reveal-ease),
-    translate var(--reveal-duration) var(--reveal-ease);
-}
-[data-reveal='pending'] { opacity: 0; translate: 0 18px; }
-[data-reveal='visible'], [data-reveal]:focus-within { opacity: 1; translate: 0 0; }
-.capabilities article:nth-child(2) { transition-delay: 80ms; }
-.capabilities article:nth-child(3) { transition-delay: 160ms; }
-@media (max-width: 600px) {
-  [data-reveal='pending'] { translate: 0 10px; }
-  .capabilities article { transition-delay: 0ms; }
-}
-@media (prefers-reduced-motion: reduce) {
-  [data-reveal] { opacity: 1; translate: none; transition: none; }
-}
-
-/* Obros-style pinned scenes: a brief dark breath between each composition. */
-.scene { position: relative; }
-@media (prefers-reduced-motion: no-preference) and (min-width: 901px) {
-  .scene[data-scene] { height: 190svh; }
-  [data-scene] > .scene-stage {
-    position: sticky; top: 0; height: 100svh;
-    display: grid; isolation: isolate;
-  }
-  [data-scene] > .scene-stage > section {
-    grid-area: 1 / 1; align-self: center; width: 100%;
-    min-height: 0;
-    will-change: opacity;
-  }
-  [data-scene] > .scene-stage > section:first-child {
-    opacity: clamp(0, calc(1 - var(--progress, 0) * 2.2), 1);
-  }
-  [data-scene] > .scene-stage > section:last-child {
-    opacity: clamp(0, calc((var(--progress, 0) - .48) * 2.2), 1);
-  }
-  [data-scene] .hero { height: 100svh; }
-  [data-scene] .hero-art {
-    transform: scale(calc(1 + var(--progress, 0) * .035));
-  }
-  [data-scene] .hero-content {
-    opacity: clamp(0, calc(1 - var(--progress, 0) * 3), 1);
-  }
-  [data-scene] section:focus-within { opacity: 1 !important; }
-  [data-scene] .section { padding-block: 55px; }
-}
-.playstyle { padding-block: 110px; }
 .capabilities p { font-size: 16px; }
 .about-copy > p:not(.eyebrow) { font-size: 18px; max-width: 300px; }
 .about-copy h2 { font-size: clamp(58px, 6vw, 88px); }
-.feature { border: 0; border-radius: 8px; }
-.final-cta { min-height: 650px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.final-cta { min-height: 600px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .final-cta .button { margin-top: 34px; }
 .orbit { opacity: .35; filter: blur(1px); }
-@media(max-width:900px) {
-  .scene-stage > section { position: relative; }
-  .playstyle { padding-block: 85px; }
+.orbit-top { transform: none; }
+/* Static, readable normal flow is the default and unsupported-browser fallback. */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .hero-content { animation: content-entry 650ms var(--optical-ease) backwards; }
+  @keyframes content-entry {
+    from { transform: translateY(14px); opacity: .78; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .button, .nav-cta, .text-link, nav a, footer a {
+    transition: color 180ms ease-out, background-color 180ms ease-out, border-color 200ms ease-out, box-shadow 200ms ease-out;
+  }
+  .button > span, .nav-cta > svg, .text-link > img, .text-link > span, .feature-watch > img, footer a > svg {
+    transition: translate 200ms var(--optical-ease);
+  }
+  :is(.button, .nav-cta, .text-link, footer a):is(:hover, :focus-visible) > :is(span, img, svg),
+  .feature:is(:hover, :focus-visible) .feature-watch > img { translate: 2px -2px; }
+  .play-circle { transition: color 180ms ease-out, background-color 180ms ease-out, border-color 200ms ease-out; }
+  .feature > img { transition: transform 320ms var(--optical-ease); }
+  .feature:is(:hover, :focus-visible) > img { transform: scale(1.025); }
+  .embers i { animation: rise linear infinite; }
+  @keyframes rise {
+    0% { transform: translate(0,0); opacity: 0; }
+    20% { opacity: .8; }
+    100% { transform: translate(70px,-700px); opacity: 0; }
+  }
+  @supports (animation-timeline: view()) {
+    .section-top, .capabilities article, .feature, .portrait, .about-copy, .final-cta > :not(.orbit) {
+      animation: frame-settle ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 38%;
+    }
+    @keyframes frame-settle {
+      from { translate: 0 14px; opacity: .82; }
+      to { translate: 0 0; opacity: 1; }
+    }
+    /* A short optical release, without pinning or hiding interactive sections. */
+    .hero-art {
+      animation: hero-release linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 85%;
+    }
+    @keyframes hero-release {
+      from { opacity: 1; translate: 0 0; }
+      to { opacity: .82; translate: 0 16px; }
+    }
+  }
+}
+@media (max-width: 600px) {
+  .hero-scrim {
+    background:
+      linear-gradient(90deg, color-mix(in srgb, var(--background) 88%, transparent) 0%, color-mix(in srgb, var(--background) 73%, transparent) 30%, color-mix(in srgb, var(--background) 48%, transparent) 60%, color-mix(in srgb, var(--background) 20%, transparent) 85%, transparent 100%),
+      linear-gradient(0deg, var(--background) 0%, color-mix(in srgb, var(--background) 85%, transparent) 10%, color-mix(in srgb, var(--background) 45%, transparent) 24%, color-mix(in srgb, var(--background) 12%, transparent) 38%, transparent 50%);
+  }
   .final-cta { min-height: 500px; }
 }
-
-@media(min-width:901px) and (max-height:850px) { [data-scene] .hero-content { padding-top:125px; padding-bottom:75px; } [data-scene] h1 { font-size:clamp(76px,7.2vw,105px); } }
