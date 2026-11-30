@@ -1,0 +1,7 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "raveoley",
+  "compatibility_date": "2026-11-29",
+  "assets": { "directory": "./dist" },
+  "routes": [{"pattern": "raveoley.com", "custom_domain": true}, {"pattern": "www.raveoley.com", "custom_domain": true}]
+}
