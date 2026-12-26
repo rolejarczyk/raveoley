@@ -31,8 +31,8 @@ export function HighlightsCarousel({ onNavigate, inactive = false }: HighlightsC
   const scrollByCard = (dir: -1 | 1) => {
     const el = trackRef.current;
     if (!el) return;
-    const firstCard = el.querySelector<HTMLElement>('.work-card');
-    const step = firstCard ? firstCard.offsetWidth + 24 : Math.round(el.clientWidth * 0.78);
+    const firstSlide = el.querySelector<HTMLElement>('.reel-slide');
+    const step = firstSlide ? firstSlide.offsetWidth + 28 : Math.round(el.clientWidth * 0.78);
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     el.scrollBy({ left: dir * step, behavior: reduced ? 'auto' : 'smooth' });
   };
@@ -91,17 +91,17 @@ export function HighlightsCarousel({ onNavigate, inactive = false }: HighlightsC
         aria-label="Raveoley highlights carousel"
       >
         {highlights.map((item) => (
-          <article key={item.id} className="work-card">
+          <article key={item.id} className="reel-slide">
             <a
               href={`/clips#${item.id}`}
-              className="work-card-link"
+              className="reel-link"
               tabIndex={inactive ? -1 : 0}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate(`/clips#${item.id}`);
               }}
             >
-              <div className="work-card-media">
+              <div className="reel-frame">
                 <picture>
                   <source srcSet={`/images/${item.imageBase}.avif`} type="image/avif" />
                   <img
@@ -113,17 +113,18 @@ export function HighlightsCarousel({ onNavigate, inactive = false }: HighlightsC
                     decoding="async"
                   />
                 </picture>
-                <div className="work-card-scrim" aria-hidden="true" />
-                <span className="work-card-badge">
-                  {item.index} // {item.tag}
-                </span>
-              </div>
-              <div className="work-card-body">
-                <h3>{item.title}</h3>
-                <p>{item.summary}</p>
-                <span className="work-card-cta">
-                  Inspect breakdown <ArrowUpRight size={15} />
-                </span>
+                <div className="reel-scrim" aria-hidden="true" />
+                <div className="reel-overlay">
+                  <div className="reel-meta">
+                    <span>{item.index}</span>
+                    <span>{item.tag}</span>
+                  </div>
+                  <div className="reel-title-row">
+                    <h3>{item.title}</h3>
+                    <ArrowUpRight size={20} className="reel-arrow" aria-hidden="true" />
+                  </div>
+                  <p>{item.summary}</p>
+                </div>
               </div>
             </a>
           </article>

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { RaveoleyLockup, RaveoleyMark } from './BrandMark';
+import { FlameButton } from './FlameButton';
 import { RoutePath, site } from '../data/raveoley';
 
 interface SiteHeaderProps {
@@ -67,17 +68,19 @@ export function SiteHeader({ currentPath, onNavigate }: SiteHeaderProps) {
         </nav>
 
         <div className="header-actions">
-          <a
+          <FlameButton
             href={site.clipsUrl}
             target="_blank"
             rel="noreferrer"
-            className="header-pill-cta"
+            variant="torch"
+            size="sm"
+            className="header-flame-cta"
             aria-label="Watch Raveoley on Medal"
           >
             <RaveoleyMark variant="mono" size={14} />
-            <span>Watch on Medal</span>
+            <span className="header-cta-label">Watch on Medal</span>
             <ArrowUpRight size={14} className="btn-arrow" />
-          </a>
+          </FlameButton>
 
           <button
             type="button"
@@ -115,16 +118,17 @@ export function SiteHeader({ currentPath, onNavigate }: SiteHeaderProps) {
           </nav>
 
           <div className="mobile-drawer-cta">
-            <a
+            <FlameButton
               href={site.clipsUrl}
               target="_blank"
               rel="noreferrer"
-              className="header-pill-cta header-pill-cta--full"
+              variant="torch"
+              fullWidth
             >
               <RaveoleyMark variant="mono" size={14} />
               <span>Watch on Medal</span>
               <ArrowUpRight size={15} className="btn-arrow" />
-            </a>
+            </FlameButton>
           </div>
         </div>
       )}

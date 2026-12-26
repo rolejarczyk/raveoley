@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { RaveoleyMark } from '../components/BrandMark';
+import { FlameButton } from '../components/FlameButton';
 import { playstylePillars, site } from '../data/raveoley';
 
 interface AboutPageProps {
@@ -23,7 +24,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 decoding="async"
               />
             </picture>
-            <div className="work-card-scrim" aria-hidden="true" />
+            <div className="reel-scrim" aria-hidden="true" />
             <span className="portrait-caption">
               <RaveoleyMark variant="color" size={14} />
               <span>THE MULLET // THE VISOR // THE FLAMETHROWER</span>
@@ -47,14 +48,14 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             While other squads play passive rooftop angles, the Heavy flamethrower rig is built for maximum close-range disruption: sealing stairs, burning through smoke, and holding the box until the timer runs dry.
           </p>
 
-          <div className="mascot-card">
+          <div className="mascot-strip">
             <picture>
               <source srcSet="/images/mascot.avif" type="image/avif" />
               <img
                 src="/images/mascot.webp"
                 alt="Raveoley mascot illustration holding a flamethrower"
-                width={96}
-                height={96}
+                width={84}
+                height={84}
                 loading="lazy"
                 decoding="async"
               />
@@ -68,16 +69,16 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           </div>
 
           <div className="page-hero-actions">
-            <a
+            <FlameButton
               href={site.clipsUrl}
               target="_blank"
               rel="noreferrer"
-              className="btn-outlined"
+              variant="smoke"
             >
               <RaveoleyMark variant="mono" size={16} />
               <span>Watch on Medal</span>
               <ArrowUpRight size={16} className="btn-arrow" />
-            </a>
+            </FlameButton>
             <a
               href="/contact"
               className="text-action"
@@ -96,7 +97,8 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
       <section className="about-pillars-section" aria-label="Loadout principles">
         <div className="about-pillars-grid">
           {playstylePillars.map((pillar) => (
-            <article key={pillar.index} className="pillar-card pillar-card--static">
+            <article key={pillar.index} className="pillar-col pillar-col--static">
+              <div className="pillar-rule" aria-hidden="true" />
               <div className="pillar-meta">
                 <span>{pillar.index}</span>
                 <span>{pillar.label}</span>

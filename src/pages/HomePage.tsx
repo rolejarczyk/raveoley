@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { RaveoleyMark } from '../components/BrandMark';
 import { EmberBackdrop } from '../components/EmberBackdrop';
+import { FlameButton } from '../components/FlameButton';
 import { HighlightsCarousel } from '../components/HighlightsCarousel';
 import { ScrollTarget, useScrollChoreography } from '../components/ScrollStory';
 import { SquadUpForm } from '../components/SquadUpForm';
@@ -88,17 +89,18 @@ export function HomePage({ onNavigate, hash }: HomePageProps) {
                 </p>
 
                 <div className="hero-actions">
-                  <a
+                  <FlameButton
                     href={site.clipsUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="btn-outlined hero-cta-nudge"
+                    variant="smoke"
+                    nudge
                     tabIndex={heroInactive ? -1 : 0}
                   >
                     <RaveoleyMark variant="mono" size={17} />
                     <span>Watch the heat</span>
                     <ArrowUpRight size={17} className="btn-arrow" />
-                  </a>
+                  </FlameButton>
 
                   <a
                     href="#highlights"
@@ -157,8 +159,9 @@ export function HomePage({ onNavigate, hash }: HomePageProps) {
                 {playstylePillars.map((pillar, idx) => (
                   <article
                     key={pillar.index}
-                    className={`pillar-card pillar-card--${idx + 1}`}
+                    className={`pillar-col pillar-col--${idx + 1}`}
                   >
+                    <div className="pillar-rule" aria-hidden="true" />
                     <div className="pillar-meta">
                       <span>{pillar.index}</span>
                       <span>{pillar.label}</span>

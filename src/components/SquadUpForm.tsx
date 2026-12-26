@@ -2,6 +2,7 @@ import React, { useId, useState } from 'react';
 import { ArrowUpRight, Check, Copy, Flame } from 'lucide-react';
 import { inquiryTypes, site } from '../data/raveoley';
 import { RaveoleyMark } from './BrandMark';
+import { FlameButton } from './FlameButton';
 
 interface SquadUpFormProps {
   inactive?: boolean;
@@ -96,21 +97,21 @@ export function SquadUpForm({ inactive = false, compact = false }: SquadUpFormPr
         </p>
 
         <div className="intake-direct">
-          <a
+          <FlameButton
             href={site.clipsUrl}
             target="_blank"
             rel="noreferrer"
-            className="btn-outlined"
+            variant="smoke"
             tabIndex={inactive ? -1 : 0}
           >
             <RaveoleyMark variant="mono" size={16} />
             <span>Watch Raveoley on Medal</span>
             <ArrowUpRight size={16} className="btn-arrow" />
-          </a>
+          </FlameButton>
         </div>
       </div>
 
-      <div className="intake-card">
+      <div className="intake-panel">
         {status === 'sent' ? (
           <div className="intake-success" role="status" aria-live="polite">
             <div className="intake-success-badge">
@@ -123,25 +124,25 @@ export function SquadUpForm({ inactive = false, compact = false }: SquadUpFormPr
             </p>
             <pre className="intake-preview">{formattedCard}</pre>
             <div className="intake-success-actions">
-              <button
+              <FlameButton
                 type="button"
-                className="btn-primary"
+                variant="ember"
                 onClick={handleCopy}
                 tabIndex={inactive ? -1 : 0}
               >
                 {copied ? <Check size={16} /> : <Copy size={16} />}
                 <span>{copied ? 'Copied brief' : 'Copy squad brief'}</span>
-              </button>
-              <a
+              </FlameButton>
+              <FlameButton
                 href={site.clipsUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="btn-ghost"
+                variant="smoke"
                 tabIndex={inactive ? -1 : 0}
               >
                 <span>Open Medal.tv</span>
-                <ArrowUpRight size={15} />
-              </a>
+                <ArrowUpRight size={15} className="btn-arrow" />
+              </FlameButton>
               <button
                 type="button"
                 className="text-action"
@@ -246,15 +247,15 @@ export function SquadUpForm({ inactive = false, compact = false }: SquadUpFormPr
             </div>
 
             <div className="form-actions">
-              <button
+              <FlameButton
                 type="submit"
-                className="btn-primary"
+                variant="ember"
                 disabled={status === 'submitting' || inactive}
                 tabIndex={inactive ? -1 : 0}
               >
                 <span>{status === 'submitting' ? 'Preparing brief...' : 'Build squad brief'}</span>
                 <ArrowUpRight size={16} className="btn-arrow" />
-              </button>
+              </FlameButton>
               <span className="mono-note">Zero spam — generates a ready-to-paste squad card.</span>
             </div>
           </form>

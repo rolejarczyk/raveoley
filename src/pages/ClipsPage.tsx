@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { RaveoleyMark } from '../components/BrandMark';
+import { FlameButton } from '../components/FlameButton';
 import { highlights, site } from '../data/raveoley';
 
 interface ClipsPageProps {
@@ -31,16 +32,16 @@ export function ClipsPage({ onNavigate, hash }: ClipsPageProps) {
           Character art breakdowns of Raveoley’s Heavy flamethrower playbook in THE FINALS. Every live match replay and clutch wipe is hosted unfiltered on Medal.
         </p>
         <div className="page-hero-actions">
-          <a
+          <FlameButton
             href={site.clipsUrl}
             target="_blank"
             rel="noreferrer"
-            className="btn-outlined"
+            variant="smoke"
           >
             <RaveoleyMark variant="mono" size={16} />
             <span>Open Medal.tv/u/raveoley</span>
             <ArrowUpRight size={16} className="btn-arrow" />
-          </a>
+          </FlameButton>
           <a
             href="/contact"
             className="text-action"
@@ -55,10 +56,14 @@ export function ClipsPage({ onNavigate, hash }: ClipsPageProps) {
         </div>
       </section>
 
-      <section className="case-grid" aria-label="Highlight breakdowns">
-        {highlights.map((item) => (
-          <article key={item.id} id={item.id} className="case-card">
-            <div className="case-media">
+      <section className="editorial-spreads" aria-label="Highlight breakdowns">
+        {highlights.map((item, idx) => (
+          <article
+            key={item.id}
+            id={item.id}
+            className={`editorial-spread ${idx % 2 === 1 ? 'editorial-spread--flipped' : ''}`}
+          >
+            <div className="spread-media">
               <picture>
                 <source srcSet={`/images/${item.imageBase}.avif`} type="image/avif" />
                 <img
@@ -70,20 +75,17 @@ export function ClipsPage({ onNavigate, hash }: ClipsPageProps) {
                   decoding="async"
                 />
               </picture>
-              <div className="work-card-scrim" aria-hidden="true" />
-              <span className="work-card-badge">
-                {item.index} // {item.tag}
-              </span>
+              <div className="reel-scrim" aria-hidden="true" />
             </div>
 
-            <div className="case-body">
+            <div className="spread-copy">
+              <div className="pillar-meta">
+                <span>{item.index}</span>
+                <span>{item.tag}</span>
+              </div>
               <h2>{item.title}</h2>
-              <p className="case-summary">{item.detail}</p>
-              <ul className="tactic-list">
-                {item.tactics.map((tactic) => (
-                  <li key={tactic}>{tactic}</li>
-                ))}
-              </ul>
+              <p className="spread-detail">{item.detail}</p>
+              <p className="spread-tactics">{item.tactics.join('  /  ')}</p>
               <a
                 href={site.clipsUrl}
                 target="_blank"

@@ -51,9 +51,13 @@ test('pinned scroll choreography sequences hero, carousel, centered launch revea
   expect(boxAtReveal).not.toBeNull();
   expect(boxAtHold).not.toBeNull();
   expect(Math.abs(boxAtReveal!.y - boxAtHold!.y)).toBeLessThanOrEqual(2);
-  await expect(page.locator('.pillar-card--3')).toHaveCSS('opacity', '1');
+  await expect(page.locator('.pillar-col--3')).toHaveCSS('opacity', '1');
   await expect(page.locator('.spark-canvas')).toHaveCSS('display', 'block');
   await expect(page.locator('.spark-canvas')).toHaveAttribute('data-sparks', 'active');
+  await expect(page.locator('.flame-btn .flame-tongue--outer').first()).toHaveCSS(
+    'animation-name',
+    'tongue-dance-a'
+  );
 
   // Direct anchor or scroll to end reveals Squad Up form cleanly
   await page.evaluate((y) => window.scrollTo(0, y), Math.round(launchGeom.top + launchGeom.travel));
