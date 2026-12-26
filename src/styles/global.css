@@ -1366,13 +1366,6 @@ html[data-motion='enhanced'] .intake-layer {
   border-bottom: 1px solid var(--border);
 }
 
-.mascot-strip img {
-  width: 68px;
-  height: 68px;
-  object-fit: contain;
-  flex-shrink: 0;
-}
-
 .mascot-strip p {
   margin-top: 4px;
   font-size: 14px;
@@ -1916,5 +1909,65 @@ html[data-motion='enhanced'] .intake-layer {
 
   .flame-btn--md .flame-btn-content {
     font-size: 13px;
+  }
+}
+
+.sidekick {
+  position: relative;
+  display: block;
+  width: clamp(104px, 11vw, 154px);
+  flex: none;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  isolation: isolate;
+}
+.sidekick picture, .sidekick img { display: block; width: 100%; height: auto; }
+.sidekick img { filter: drop-shadow(0 4px 14px #ff66002e); }
+.sidekick:focus-visible { outline: 2px solid #ffb638; outline-offset: 4px; }
+.sidekick-reply {
+  position: absolute;
+  bottom: 84%;
+  left: 50%;
+  pointer-events: none;
+  z-index: 2;
+}
+.sidekick-reply span {
+  display: block;
+  width: max-content;
+  margin-left: -50%;
+  padding: 7px 12px;
+  background: #ffd342;
+  color: #160e04;
+  border-radius: 12px 12px 12px 2px;
+  font: 700 14px/1.3 system-ui, sans-serif;
+  box-shadow: 0 4px 18px #0006;
+}
+.mascot-strip .text-action { margin-top: 12px; }
+.mascot-strip .sidekick-reply { left: 20%; }
+.mascot-strip .sidekick-reply span, .footer-sidekick .sidekick-reply span { margin-left: 0; }
+.footer-sidekick { margin-top: 16px; }
+.footer-sidekick .sidekick { width: 88px; }
+.footer-sidekick .sidekick-reply { left: 92%; bottom: 55%; }
+.launch-headline-slot .sidekick { width: clamp(64px, 11svh, 124px); }
+@media (prefers-reduced-motion: no-preference) {
+  .sidekick picture { transition: transform 240ms cubic-bezier(.22,1,.36,1); }
+  .sidekick:is(:hover,:focus-visible) picture { transform: rotate(-5deg) translateY(-3px); }
+  .sidekick:active picture { transform: translateX(-4px) rotate(-8deg); }
+  .sidekick-flare {
+    position: absolute;
+    pointer-events: none;
+    left: 79%; top: 51%;
+    width: 65%; height: 24%;
+    background: radial-gradient(ellipse at left,#fff5ae 8%,#ffc32b 35%,#ff5700 68%,#d42a00 90%);
+    clip-path: polygon(0 48%,40% 20%,36% 38%,100% 0,72% 43%,98% 46%,64% 77%,76% 92%,25% 77%);
+    transform-origin: left;
+    animation: pocket-burst 480ms ease-out both;
+  }
+  @keyframes pocket-burst {
+    from { transform: scaleX(.1); }
+    35% { transform: scaleX(1); opacity: 1; }
+    to { transform: scaleX(.7); opacity: 0; }
   }
 }

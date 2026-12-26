@@ -133,3 +133,17 @@ test('interior pages, artwork and narrow mobile viewports work without overflow'
 
   expect(errors).toEqual([]);
 });
+
+test('Pocket Heavy reacts and the About sticker downloads', async ({ page }) => {
+  await page.setViewportSize({width: 375, height: 812});
+  await page.goto('/about');
+  await expect(page.locator('h1')).toContainText('Yellow headband');
+  const mascot = page.locator('.mascot-strip button');
+  await mascot.click();
+  await expect(mascot).toContainText('Hands off my cashout!');
+  await mascot.press('Enter');
+  await expect(mascot).toContainText('I called Heavy.');
+  const download = page.waitForEvent('download');
+  await page.getByText('Get the sticker').click();
+  expect((await download).suggestedFilename()).toBe('raveoley-mascot.webp');
+});

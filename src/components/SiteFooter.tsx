@@ -1,3 +1,4 @@
+import { Mascot } from './Mascot';
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { RaveoleyLockup, RaveoleyMark } from './BrandMark';
@@ -21,9 +22,7 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
             <a href="/" onClick={(e) => handleLink(e, '/')} aria-label="Raveoley home">
               <RaveoleyLockup />
             </a>
-            <p className="footer-tagline">
-              Heavy main. Flamethrower specialist in THE FINALS. Every cashout contested under pressure.
-            </p>
+            <div className="footer-sidekick"><Mascot /></div>
           </div>
 
           <div className="footer-links-col">

@@ -38,7 +38,7 @@ export const routesMeta: Record<RoutePath, RouteMeta> = {
     path: '/about',
     title: 'The Legend — Raveoley',
     description:
-      'Meet Raveoley: the silver mullet, gold visor, yellow suit, and Heavy flamethrower philosophy in THE FINALS.',
+      'Meet Raveoley: the silver mullet, yellow headband, yellow suit, and Heavy flamethrower philosophy in THE FINALS.',
     canonical: 'https://raveoley.com/about',
   },
   '/contact': {
@@ -104,12 +104,12 @@ export const highlights: HighlightItem[] = [
     index: '04',
     tag: 'SIGNATURE RIG',
     title: 'Yellow suit. Zero chill.',
-    summary: 'Silver mullet, gold visor, and a Heavy kit built exclusively for heat.',
+    summary: 'Silver mullet, yellow headband, and a Heavy kit built exclusively for heat.',
     detail:
       'Unmistakable silhouette in every lobby. If you spot the headband and yellow jumpsuit rounding the corner with a pressurized tank, the cashout already belongs to Raveoley.',
     tactics: ['Iconic Heavy identity', 'Pressurized loadout', 'Medal-ready finishes'],
     imageBase: 'portrait',
-    alt: 'Portrait character art of Raveoley wearing his yellow headband, gold visor, silver mullet, and tactical suit',
+    alt: 'Portrait character art of Raveoley wearing his yellow headband, silver mullet, and tactical suit',
   },
 ];
 
@@ -131,7 +131,7 @@ export const playstylePillars: PlaystylePillar[] = [
     index: '02',
     label: 'PRESENCE',
     title: 'Heavy armor.',
-    copy: 'Yellow suit, gold visor, silver mullet—anchored on the objective until the buzzer.',
+    copy: 'Yellow suit, yellow headband, silver mullet—anchored on the objective until the buzzer.',
   },
   {
     index: '03',

@@ -1,3 +1,4 @@
+import { Mascot } from '../components/Mascot';
 import React, { useEffect } from 'react';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { RaveoleyMark } from '../components/BrandMark';
@@ -149,7 +150,7 @@ export function HomePage({ onNavigate, hash }: HomePageProps) {
           >
             <div className="launch-inner">
               <div className="launch-headline-slot">
-                <p className="eyebrow eyebrow--center">HEAVY METAL. ZERO CHILL.</p>
+                <Mascot inactive={launchInactive} />
                 <h2 className="launch-title">
                   Built to <span className="flame-word">burn.</span>
                 </h2>
